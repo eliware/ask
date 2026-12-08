@@ -15,7 +15,7 @@ Keep `.env` out of Git. Use a deployment secret store for deployed instances. Do
 
 ## Health server
 
-Ask serves `GET /health` and `GET /ready` on port `3000`. The health route returns `200` while its server responds. The readiness route returns `503` until Discord connects.
+Ask serves `GET /health` and `GET /ready` on port `4030`. The health route returns `200` while its server responds. The readiness route returns `503` until Discord connects.
 
 Set `HEALTH_HOST=0.0.0.0` when a Kubernetes HTTP check must access the health server through a Pod IP. Keep the default for local runs. Docker Compose checks the route inside the container and does not publish the health port.
 

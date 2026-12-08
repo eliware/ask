@@ -1,6 +1,6 @@
 # Container deployment
 
-The Ask container uses `ghcr.io/eliware/centos10-node26:latest`. It runs as the unprivileged `node` user and listens on port `3000` for health checks. Docker Compose builds the local Dockerfile and keeps the health port private.
+The Ask container uses `ghcr.io/eliware/centos10-node26:latest`. It runs as the unprivileged `node` user and listens on port `4030` for health checks. Docker Compose builds the local Dockerfile and keeps the health port private.
 
 ## Build and run from source
 
@@ -24,9 +24,9 @@ docker compose down
 
 ## Health checks
 
-Ask serves `GET /health` and `GET /ready` on port `3000`. `/health` returns `200` while the health server replies. `/ready` returns `503` until the Discord client connects. Ask also clears readiness when Discord invalidates its session.
+Ask serves `GET /health` and `GET /ready` on port `4030`. `/health` returns `200` while the health server replies. `/ready` returns `503` until the Discord client connects. Ask also clears readiness when Discord invalidates its session.
 
-Docker Compose checks `/ready` from inside the container. It does not publish port `3000` to the host. For a Kubernetes HTTP check, set `HEALTH_HOST=0.0.0.0` so the check can access the server through the Pod IP.
+Docker Compose checks `/ready` from inside the container. It does not publish port `4030` to the host. For a Kubernetes HTTP check, set `HEALTH_HOST=0.0.0.0` so the check can access the server through the Pod IP.
 
 ## Run a published image
 
@@ -36,7 +36,7 @@ Replace `<version>` with an approved tag, then run:
 
 ```sh
 docker pull ghcr.io/eliware/ask:<version>
-docker run --rm --env-file .env -p 127.0.0.1:3000:3000 ghcr.io/eliware/ask:<version>
+docker run --rm --env-file .env -p 127.0.0.1:4030:4030 ghcr.io/eliware/ask:<version>
 ```
 
 Set `HEALTH_HOST=0.0.0.0` in `.env` to check the container health routes from the host. Keep credentials in `.env` or a deployment secret store. Publication does not deploy Ask. For a deployment, follow the deployment owner's approval process and use the recorded SHA-256 digest when the platform supports digest references.

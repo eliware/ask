@@ -15,7 +15,6 @@ A Discord assistant for short answers, web lookup, and image generation. Support
 - [Troubleshooting](#troubleshooting)
 - [Security](#security)
 - [Configuration](#configuration)
-- [Operations](#operations)
 - [Commands](#commands)
 - [Events](#events)
 - [Intents and permissions](#intents-and-permissions)
@@ -58,10 +57,6 @@ Keep Discord and OpenAI credentials private. Do not share tokens or private mess
 ## Configuration
 
 Set the required environment values. See the [configuration guide](docs/configuration.md) for details.
-
-## Operations
-
-Run `node bin/ask.mjs` from source or use Docker Compose. See the [deployment guide](docs/deployment.md) for container instructions.
 
 ## Commands
 

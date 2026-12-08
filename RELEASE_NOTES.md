@@ -1,5 +1,12 @@
 # Release Notes
 
+## 17.0.0 — 2026-12-07
+
+### Changed
+
+- Updated dependencies and the package version to 17.0.0.
+- Aligned the package and directives IDs with repository ID 4030 and moved the default health port to 4030.
+
 ## 15.2.0 — 2026-11-20
 
 ### Added
