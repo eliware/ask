@@ -41,7 +41,8 @@ test("uses default options and factory", async () => {
   const previousKey = process.env.OPENAI_API_KEY;
   process.env.OPENAI_API_KEY = "test-key";
   try {
-    await expect(initializeOpenAI()).resolves.toHaveProperty("responses");
+    const client = await initializeOpenAI();
+    expect(client.responses.create).toEqual(expect.any(Function));
   } finally {
     if (previousKey === undefined) delete process.env.OPENAI_API_KEY;
     else process.env.OPENAI_API_KEY = previousKey;

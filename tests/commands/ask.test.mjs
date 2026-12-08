@@ -1,4 +1,6 @@
+import { jest } from "@jest/globals";
 import ask from "../../src/commands/ask.mjs";
+import initializeOpenAI from "../../src/openai/client.mjs";
 import { loadDiscordCommandFile } from "../../test-fixtures/command-file.mjs";
 import { validateDiscordCommand } from "../../test-fixtures/discord-command-contract.mjs";
 
@@ -83,6 +85,61 @@ test("handles successful deferred response", async () => {
   };
   await ask({ client: null, log, msg: () => "help", openai: openai() }, interaction);
   expect(edited.content).toBe("> answer");
+});
+
+test("sends a Responses API request and replies with its output", async () => {
+  const fetchImplementation = jest.fn(
+    async () => new Response(JSON.stringify({ output_text: "direct REST answer", usage: {} })),
+  );
+  const openai = await initializeOpenAI({
+    apiKey: "test-key",
+    fetchImplementation,
+  });
+  let edited;
+  const interaction = makeInteraction("question", {
+    editReply: async (value) => {
+      edited = value;
+    },
+  });
+
+  await ask({ client: null, log, msg: () => "help", openai }, interaction);
+
+  expect(fetchImplementation).toHaveBeenCalledTimes(1);
+  expect(JSON.parse(fetchImplementation.mock.calls[0][1].body)).toMatchObject({
+    model: "gpt-6-luna",
+    input: expect.any(Array),
+    tools: expect.arrayContaining([
+      expect.objectContaining({ type: "web_search" }),
+      expect.objectContaining({ type: "image_generation" }),
+    ]),
+  });
+  expect(edited.content).toBe("> direct REST answer");
+});
+
+test("shows safety violations from a Responses API error", async () => {
+  const fetchImplementation = jest.fn(
+    async () =>
+      new Response(
+        JSON.stringify({
+          error: { message: "Request rejected", safety_violations: ["policy"] },
+        }),
+        { status: 400 },
+      ),
+  );
+  const openai = await initializeOpenAI({
+    apiKey: "test-key",
+    fetchImplementation,
+  });
+  let edited;
+  const interaction = makeInteraction("question", {
+    editReply: async (value) => {
+      edited = value;
+    },
+  });
+
+  await ask({ client: null, log, msg: () => "help", openai }, interaction);
+
+  expect(edited.content).toMatch(/\(policy\)/);
 });
 
 test("handles array safety violations", async () => {

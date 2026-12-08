@@ -2,16 +2,20 @@
 
 Set these environment values before you start Ask. A source install reads `.env` from the repository root. Docker Compose reads `.env` from the directory where `docker compose` runs.
 
-| Variable            | Required | Description                                            |
-| ------------------- | -------- | ------------------------------------------------------ |
-| `DISCORD_CLIENT_ID` | Yes      | The Discord application ID.                            |
-| `DISCORD_TOKEN`     | Yes      | The bot token for that application.                    |
-| `OPENAI_API_KEY`    | Yes      | The API key for OpenAI requests.                       |
-| `HEALTH_HOST`       | No       | The health server address. The default is `127.0.0.1`. |
+| Variable            | Required | Description                                             |
+| ------------------- | -------- | ------------------------------------------------------- |
+| `DISCORD_CLIENT_ID` | Yes      | The Discord application ID.                             |
+| `DISCORD_TOKEN`     | Yes      | The bot token for that application.                     |
+| `OPENAI_API_KEY`    | Yes      | The API key sent as a bearer token for OpenAI requests. |
+| `HEALTH_HOST`       | No       | The health server address. The default is `127.0.0.1`.  |
 
 Copy `.env.example` to `.env` for a source install. Replace every example value. Ask stops before it creates clients if a required value is missing or empty.
 
 Keep `.env` out of Git. Use a deployment secret store for deployed instances. Do not include credentials in logs, screenshots, or support requests.
+
+## OpenAI requests
+
+Ask sends non-streaming requests to `https://api.openai.com/v1/responses` with Node.js `fetch`. It uses web lookup and image generation tools.
 
 ## Health server
 
