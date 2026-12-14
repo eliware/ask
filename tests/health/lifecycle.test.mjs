@@ -17,14 +17,14 @@ function makeServer() {
       server.listening = false;
       callback();
     }),
-    address: jest.fn(() => ({ port: 4030 })),
+    address: jest.fn(() => ({ port: 4010 })),
     fail: (error) => onError(error),
   };
   return server;
 }
 
 test.each([
-  [{}, 4030, "127.0.0.1"],
+  [{}, 4010, "127.0.0.1"],
   [{ host: "0.0.0.0", port: 4000 }, 4000, "0.0.0.0"],
 ])("starts the server with the selected host and port", async (options, port, host) => {
   const server = makeServer();
@@ -34,7 +34,7 @@ test.each([
 
   expect(server.listen).toHaveBeenCalledWith(port, host, expect.any(Function));
   expect(server.off).toHaveBeenCalledWith("error", expect.any(Function));
-  expect(lifecycle.address()).toEqual({ port: 4030 });
+  expect(lifecycle.address()).toEqual({ port: 4010 });
   await lifecycle.close();
   expect(server.close).toHaveBeenCalledTimes(1);
 });

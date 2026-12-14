@@ -1,16 +1,18 @@
 # Release Notes
 
-## 17.0.0 — 2026-12-07
+## 19.0.0 — 2026-12-14
 
 ### Changed
 
-- Updated dependencies and the package version to 17.0.0.
-- Aligned the package and directives IDs with repository ID 4030 and moved the default health port to 4030.
-- Replaced `@eliware/openai` with direct Responses API requests using native `fetch`.
+- Updated the package version, dependencies, and lockfile to 19.0.0.
+- Applied the approved package description and keywords.
+- Updated the repository ID and default health port to 4010.
+- Replaced the OpenAI package with direct Responses API requests through native fetch.
+- Updated the setup and configuration guidance for OpenAI requests and health checks.
 
 ### Breaking changes
 
-- Removed `ask.service`. Use Docker Compose or run Ask directly with Node.js.
+- Deleted `ask.service`. Start Ask with Docker Compose or Node.js.
 
 ## 15.2.0 — 2026-11-20
 

@@ -1,20 +1,16 @@
 {
   "name": "@eliware/ask",
-  "version": "17.0.0",
+  "version": "19.0.0",
   "type": "module",
-  "description": "A Discord assistant for short answers, web lookup, and image generation. Supports slash commands, direct-message triggers, and localization.",
+  "description": "Discord assistant for questions, web lookup, text summaries, rewrites, and image generation.",
   "keywords": [
-    "discord",
-    "slash-command",
-    "ask",
     "assistant",
-    "ai",
-    "openai",
+    "discord",
     "image-generation",
-    "web-search",
     "localization",
-    "rate-limiting",
-    "nodejs"
+    "openai",
+    "slash-commands",
+    "web-search"
   ],
   "private": true,
   "main": "./bin/ask.mjs",
@@ -30,12 +26,12 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^17.0.0",
-    "@eliware/discord": "^17.0.0",
+    "@eliware/common": "^19.0.0",
+    "@eliware/discord": "^19.0.0",
     "dotenv": "^18.0.10"
   },
   "devDependencies": {
-    "@eliware/test": "^17.0.0"
+    "@eliware/test": "^19.0.0"
   },
   "jest": {
     "testEnvironment": "node",
@@ -84,7 +80,7 @@
     "url": "https://github.com/eliware/ask/issues"
   },
   "eliware": {
-    "id": "E-4030",
+    "id": "E-4010",
     "apply": [
       "general",
       "application",

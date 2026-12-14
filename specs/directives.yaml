@@ -1,7 +1,7 @@
-version: "17.0"
+version: "19.0"
 description: "Repository-specific requirements for the Ask Discord assistant."
 directives:
-  - id: E-4030.0
+  - id: E-4010.0
     dos:
       - "Provide answers, web lookup, and image creation through the /ask command."
       - "Support address mentions, replies, direct messages, localized help, and channel context."

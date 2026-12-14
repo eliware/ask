@@ -5,7 +5,7 @@ import createHealthRequestHandler from "./routes.mjs";
 
 export default function createHealthServer({
   host = "127.0.0.1",
-  port = 4030,
+  port = 4010,
   serverFactory = createServer,
 } = {}) {
   const readiness = createReadinessState();
