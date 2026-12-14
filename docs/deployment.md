@@ -30,7 +30,7 @@ Docker Compose checks `/ready` from inside the container. It does not publish po
 
 ## Run a published image
 
-The image name is `ghcr.io/eliware/ask`. Package settings control access. Use an approved version tag or the immutable digest from the release workflow.
+The public image is `ghcr.io/eliware/ask`. The current published image supports `linux/amd64`. Anyone can pull the image. The publish job receives `packages: write` permission.
 
 Replace `<version>` with an approved tag, then run:
 
