@@ -11,6 +11,8 @@ Ask answers prompts in the channel or direct message that received them.
 
 The `query` option is required. The slash commands support servers, bot direct messages, and group direct messages.
 
+Ask acknowledges `/ask` before it fetches channel context. Discord may show a thinking indicator while Ask prepares the reply.
+
 ## Message triggers
 
 - In a server, start a message with Ask's name and include a prompt.

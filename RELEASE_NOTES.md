@@ -11,6 +11,7 @@
 
 - Show a general error when a request fails without a reported content policy violation.
 - Preserve emoji when long replies span multiple Discord messages.
+- Acknowledge slash commands before fetching channel context.
 
 ## 19.0.0 — 2026-12-14
 
