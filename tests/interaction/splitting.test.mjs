@@ -13,3 +13,16 @@ test("delegates text splitting to the selected splitter", async () => {
   expect(selectMessageSplitter).toHaveBeenCalled();
   expect(splitter).toHaveBeenCalledWith("hello", 2);
 });
+
+test("keeps surrogate pairs together when the selected splitter divides them", async () => {
+  jest.resetModules();
+  const splitter = jest.fn(() => ["ab\ud83d", "\ude00c"]);
+  jest.unstable_mockModule("../../src/interaction/splitter.mjs", () => ({
+    default: async () => splitter,
+  }));
+  const { default: splitMessage } = await import("../../src/interaction/splitting.mjs");
+
+  await expect(splitMessage("ab😀c", 3)).resolves.toEqual(["ab", "😀c"]);
+  splitter.mockReturnValueOnce(["a\ud800"]);
+  await expect(splitMessage("a\ud800", 3)).resolves.toEqual(["a\ud800"]);
+});

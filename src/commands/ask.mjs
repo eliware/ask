@@ -1,5 +1,6 @@
 import { safeSerialize } from "@eliware/common";
-import getRequestContext from "../interaction/request-context.mjs";
+import getRequestContext from "../interaction/request/context.mjs";
+import getRequestQuery from "../interaction/request/query.mjs";
 import buildConversationInput from "../conversation/input.mjs";
 import requestAnswer from "../openai/request.mjs";
 import parseResponse from "../response/parsing.mjs";
@@ -9,8 +10,7 @@ import extractViolations from "../response/violations.mjs";
 
 export default async function ({ client, log, msg, openai }, interaction) {
   log.debug("ask Request");
-  const context = await getRequestContext({ client, interaction, log });
-  if (!context.query)
+  if (!getRequestQuery(interaction))
     return interaction.reply({ content: msg("help", "Please provide a query."), flags: 1 << 6 });
 
   let deferred = false;
@@ -22,6 +22,7 @@ export default async function ({ client, log, msg, openai }, interaction) {
   }
 
   try {
+    const context = await getRequestContext({ client, interaction, log });
     const input = await buildConversationInput({
       client,
       interaction,

@@ -1,4 +1,5 @@
-import enrichRequestContext from "./context-enrichment.mjs";
+import enrichRequestContext from "../context-enrichment.mjs";
+import getRequestQuery from "./query.mjs";
 
 export default async function getRequestContext({ client, interaction, log }) {
   const context = {
@@ -7,7 +8,7 @@ export default async function getRequestContext({ client, interaction, log }) {
       interaction.guildLocale ||
       interaction.guild?.preferredLocale ||
       "en-US",
-    query: interaction.options?.getString?.("query") || interaction.data?.options?.[0]?.value,
+    query: getRequestQuery(interaction),
     userId: interaction.user?.id || interaction.member?.user?.id || null,
     userName: interaction.user?.username || interaction.member?.user?.username || null,
     channelId: interaction.channelId || interaction.channel?.id || null,

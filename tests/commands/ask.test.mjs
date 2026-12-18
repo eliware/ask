@@ -87,6 +87,25 @@ test("handles successful deferred response", async () => {
   expect(edited.content).toBe("> answer");
 });
 
+test("acknowledges the request before fetching channel context", async () => {
+  const calls = [];
+  const interaction = makeInteraction("hello", {
+    deferReply: async () => calls.push("defer"),
+    channel: { id: "c", messages: { fetch: async () => new Map() } },
+  });
+  const client = {
+    channels: {
+      fetch: async () => {
+        calls.push("fetch");
+        return { name: "channel", guild: { name: "guild" } };
+      },
+    },
+  };
+
+  await ask({ client, log, msg: () => "help", openai: openai() }, interaction);
+  expect(calls).toEqual(["defer", "fetch"]);
+});
+
 test("sends a Responses API request and replies with its output", async () => {
   const fetchImplementation = jest.fn(
     async () => new Response(JSON.stringify({ output_text: "direct REST answer", usage: {} })),
