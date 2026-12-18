@@ -30,6 +30,8 @@ Run `docker compose ps` and `docker compose logs -f ask`. `/ready` returns `503`
 
 Check the OpenAI API key, account access, and provider result. Remove credentials and private message content before you share logs or screenshots.
 
+If Ask reports that it could not complete a request, try again. Check the logs if the problem continues.
+
 ## Web results or images do not appear
 
 Ask for web lookup or image creation in the prompt. Check the OpenAI response and application logs. Confirm that Discord lets Ask send text and attach files in the channel.

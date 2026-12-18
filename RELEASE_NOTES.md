@@ -1,11 +1,11 @@
 # Release Notes
 
-## 20.1.0 — 2026-12-18
+## 20.1.0 — 2026-12-14
 
-### Changed
+### Fixed
 
-- Updated the development test dependency to 20.1.0.
-- Scoped glob and minimatch overrides to the test dependency.
+- Show a general error when a request fails without a reported content policy violation.
+- Preserve emoji when long replies span multiple Discord messages.
 
 ## 19.0.0 — 2026-12-14
 
