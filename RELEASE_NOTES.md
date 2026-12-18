@@ -2,6 +2,11 @@
 
 ## 20.1.0 — 2026-12-14
 
+### Changed
+
+- Updated `@eliware/common` and `@eliware/discord` to 20.1.0.
+- Updated `@eliware/test` to 20.1.0 and scoped the glob and minimatch overrides to it.
+
 ### Fixed
 
 - Show a general error when a request fails without a reported content policy violation.
