@@ -6,4 +6,5 @@ test("keeps quoted chunks within their limit", () => {
   expect(splitBlockquoted("", 7)).toEqual(["> "]);
   expect(splitBlockquoted(null, 7)).toEqual(["> "]);
   expect(splitBlockquoted("a\nb", 8)).toEqual(["> a\n> b"]);
+  expect(splitBlockquoted("a😀", 4)).toEqual(["> a", "> 😀"]);
 });

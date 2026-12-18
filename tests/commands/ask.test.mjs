@@ -192,7 +192,7 @@ test("handles ordinary provider error", async () => {
     { client: null, log, msg: () => "help", openai: throwingOpenai(new Error("oops")) },
     interaction,
   );
-  expect(replied.content).toMatch(/content policy/);
+  expect(replied.content).toMatch(/could not complete/);
 });
 
 test("handles null provider errors", async () => {

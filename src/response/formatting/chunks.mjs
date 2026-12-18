@@ -1,3 +1,5 @@
+import defaultSplit from "../splitting.mjs";
+
 export default function splitBlockquoted(text, max) {
   const quotedLines = [];
   for (const line of String(text ?? "").split(/\r?\n/u)) {
@@ -5,8 +7,7 @@ export default function splitBlockquoted(text, max) {
       quotedLines.push("> ");
       continue;
     }
-    for (let offset = 0; offset < line.length; offset += max - 2)
-      quotedLines.push(`> ${line.slice(offset, offset + max - 2)}`);
+    for (const part of defaultSplit(line, max - 2)) quotedLines.push(`> ${part}`);
   }
 
   const chunks = [];
