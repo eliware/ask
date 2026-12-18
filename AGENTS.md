@@ -50,7 +50,7 @@ Keep Discord guidance aligned with application behavior.
 
 Image: ghcr.io/eliware/ask
 
-Pull command: docker pull ghcr.io/eliware/ask:v19.0.0
+Pull command: docker pull ghcr.io/eliware/ask:v20.1.0
 
 Supported tags: vMAJOR.MINOR.PATCH
 

@@ -1,6 +1,6 @@
 {
   "name": "@eliware/ask",
-  "version": "19.0.0",
+  "version": "20.1.0",
   "type": "module",
   "description": "Discord assistant for questions, web lookup, text summaries, rewrites, and image generation.",
   "keywords": [
@@ -31,7 +31,7 @@
     "dotenv": "^18.0.10"
   },
   "devDependencies": {
-    "@eliware/test": "^19.0.0"
+    "@eliware/test": "20.1.0"
   },
   "jest": {
     "testEnvironment": "node",
@@ -87,5 +87,11 @@
       "discord",
       "ghcr-published"
     ]
+  },
+  "overrides": {
+    "@eliware/test": {
+      "glob": "14.0.9",
+      "minimatch": "^11.0.13"
+    }
   }
 }

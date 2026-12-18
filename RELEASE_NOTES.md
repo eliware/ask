@@ -1,5 +1,12 @@
 # Release Notes
 
+## 20.1.0 — 2026-12-18
+
+### Changed
+
+- Updated the development test dependency to 20.1.0.
+- Scoped glob and minimatch overrides to the test dependency.
+
 ## 19.0.0 — 2026-12-14
 
 ### Changed
