@@ -1,4 +1,7 @@
 import prepareSenderPayloads from "../../../src/interaction/sender/payloads.mjs";
+import mockDiscordSplitter from "../../../test-fixtures/discord-splitter.mjs";
+
+mockDiscordSplitter();
 
 test("prepares message content and attaches files to the first payload", async () => {
   await expect(prepareSenderPayloads({ content: "answer", files: ["image"] })).resolves.toEqual([

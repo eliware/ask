@@ -1,6 +1,9 @@
 import deliverResponse from "../../src/response/delivery.mjs";
 import createMessageInteraction from "../../src/interaction/message.mjs";
 import createMessageSender from "../../src/interaction/sender.mjs";
+import mockDiscordSplitter from "../../test-fixtures/discord-splitter.mjs";
+
+mockDiscordSplitter();
 
 const log = { debug() {} };
 

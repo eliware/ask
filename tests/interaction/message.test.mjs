@@ -1,5 +1,8 @@
 import { jest } from "@jest/globals";
 import createMessageInteraction from "../../src/interaction/message.mjs";
+import mockDiscordSplitter from "../../test-fixtures/discord-splitter.mjs";
+
+mockDiscordSplitter();
 
 jest.setTimeout(10_000);
 

@@ -1,4 +1,7 @@
 import createMessageSender from "../../src/interaction/sender.mjs";
+import mockDiscordSplitter from "../../test-fixtures/discord-splitter.mjs";
+
+mockDiscordSplitter();
 
 test("prepares and sends a message response", async () => {
   const replies = [];
