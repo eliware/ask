@@ -1,6 +1,6 @@
 {
   "name": "@eliware/ask",
-  "version": "20.1.0",
+  "version": "21.0.0",
   "type": "module",
   "description": "Discord assistant for questions, web lookup, text summaries, rewrites, and image generation.",
   "keywords": [
@@ -26,12 +26,12 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^20.1.0",
-    "@eliware/discord": "^20.1.0",
+    "@eliware/common": "^21.0.0",
+    "@eliware/discord": "^21.0.0",
     "dotenv": "^18.0.10"
   },
   "devDependencies": {
-    "@eliware/test": "20.1.0"
+    "@eliware/test": "^21.0.0"
   },
   "jest": {
     "testEnvironment": "node",
